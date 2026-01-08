@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sakinah Mukenah - Premium Muslim Wear</title>
+    <meta name="description"
+        content="Koleksi mukenah premium dengan bahan lembut dan desain elegan. Temukan kenyamanan dalam beribadah.">
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Lato:wght@300;400;700&display=swap"
+        rel="stylesheet">
+
+    <link rel="stylesheet" href="styles.css?v=3">
+    <link rel="stylesheet" href="chatbot.css?v=1">
+    <!-- Font Awesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+
+<body>
+
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container nav-container">
+            <a href="#" class="logo">Sakinah.</a>
+            <ul class="nav-links">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#collection">Koleksi</a></li>
+                <li><a href="#about">Tentang Kami</a></li>
+                <li><a href="#contact">Kontak</a></li>
+            </ul>
+            <div class="nav-icons">
+                <a href="#" id="cart-btn"><i class="fas fa-shopping-bag"></i> <span id="cart-count">0</span></a>
+            </div>
+            <div class="hamburger">
+                <i class="fas fa-bars"></i>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <header id="home" class="hero">
+        <div class="hero-image-container">
+            <img src="images/hero.png" alt="Wanita memakai mukenah putih elegan" class="hero-img">
+            <div class="hero-overlay"></div>
+        </div>
+        <div class="hero-content">
+            <h1>Keanggunan dalam <br>Setiap Sujud</h1>
+            <p>Temukan koleksi mukenah premium dengan bahan sutra & katun jepang terbaik. Nyaman, adem, dan elegan.</p>
+            <a href="#collection" class="btn btn-primary">Lihat Koleksi</a>
+        </div>
+    </header>
+
+    <!-- Features -->
+    <section class="features section-padding">
+        <div class="container grid-3">
+            <div class="feature-card">
+                <i class="fas fa-feather-alt"></i>
+                <h3>Bahan Premium</h3>
+                <p>Menggunakan bahan sutra armani dan katun jepang yang lembut di kulit.</p>
+            </div>
+            <div class="feature-card">
+                <i class="fas fa-palette"></i>
+                <h3>Desain Elegan</h3>
+                <p>Motif eksklusif dengan warna-warna pastel yang menenangkan.</p>
+            </div>
+            <div class="feature-card">
+                <i class="fas fa-shipping-fast"></i>
+                <h3>Pengiriman Cepat</h3>
+                <p>Melayani pengiriman ke seluruh Indonesia dengan garansi aman.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Collection -->
+    <section id="collection" class="collection section-padding">
+        <div class="container">
+            <h2 class="section-title">Koleksi Terbaru</h2>
+            <p class="section-subtitle">Pilihan terbaik untuk menemani ibadah Anda.</p>
+
+            <div class="product-grid" id="product-list">
+                <!-- Products will be injected via JS -->
+                <!-- Fallback content if JS fails -->
+                <div class="product-card">
+                    <div class="product-image">
+                        <img src="images/product-pink.png" alt="Mukenah Silk Pink">
+                    </div>
+                    <div class="product-info">
+                        <h3>Mukenah Silk Premium - Dusty Pink</h3>
+                        <p class="price">Rp 250.000</p>
+                        <button class="btn btn-outline" onclick="addToCart(1)">Tambah Keranjang</button>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <div class="product-image">
+                        <img src="images/product-floral.png" alt="Mukenah Floral">
+                    </div>
+                    <div class="product-info">
+                        <h3>Mukenah Katun Jepang - Floral</h3>
+                        <p class="price">Rp 185.000</p>
+                        <button class="btn btn-outline" onclick="addToCart(2)">Tambah Keranjang</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="about section-padding alt-bg">
+        <div class="container grid-2-cols">
+            <div class="about-text">
+                <h2>Tentang Sakinah Mukenah</h2>
+                <p>Kami percaya bahwa kenyamanan dalam beribadah adalah prioritas. Sejak 2023, Sakinah Mukenah hadir
+                    menyediakan perlengkapan sholat wanita dengan kualitas butik namun harga terjangkau.</p>
+                <p>Setiap jahitan dikerjakan dengan teliti, memastikan mukenah yang Anda kenakan tidak hanya cantik
+                    dipandang tapi juga awet digunakan bertahun-tahun.</p>
+            </div>
+            <div class="about-image">
+                <!-- Reusing hero or another generated image if available, or a stylized quote box -->
+                <div class="quote-box">
+                    <blockquote>"Sebaik-baik pakaian adalah yang membantumu lebih khusyuk dalam beribadah."</blockquote>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Cart Modal -->
+    <div id="cart-modal" class="cart-modal">
+        <div class="cart-content">
+            <div class="cart-header">
+                <h3>Keranjang Belanja</h3>
+                <span class="close-cart">&times;</span>
+            </div>
+            <div class="cart-items" id="cart-items">
+                <!-- Items injected here -->
+                <p class="empty-cart-msg">Keranjang Anda masih kosong.</p>
+            </div>
+            <div class="cart-footer">
+                <div class="total-price">Total: <span id="cart-total">Rp 0</span></div>
+                <button id="checkout-btn" class="btn btn-primary full-width">Checkout via WhatsApp</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer id="contact" class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <h3>Sakinah.</h3>
+                    <p>Pusat Mukenah Premium Indonesia.</p>
+                </div>
+                <div class="footer-col">
+                    <h4>Kontak</h4>
+                    <p><i class="fab fa-whatsapp"></i> +62 895-0635-0705</p>
+                    <p><i class="fas fa-envelope"></i> hello@sakinah.id</p>
+                </div>
+                <div class="footer-col">
+                    <h4>Sosial Media</h4>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-facebook"></i></a>
+                        <a href="#"><i class="fab fa-tiktok"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 Sakinah Mukenah. All Rights Reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Chatbot Widget -->
+    <button class="chatbot-toggler">
+        <span class="material-symbols-rounded"><i class="fas fa-comment"></i></span>
+        <span class="material-symbols-outlined"><i class="fas fa-times"></i></span>
+    </button>
+    <div class="chatbot">
+        <header>
+            <h2>Sakinah AI Assistant</h2>
+            <span class="close-btn material-symbols-outlined"><i class="fas fa-times"></i></span>
+        </header>
+        <ul class="chatbox">
+            <li class="chat incoming">
+                <span class="fas fa-robot"></span>
+                <p>Assalamu'alaikum! Saya AI Assistant Sakinah. Ada yang bisa saya bantu? 😊</p>
+            </li>
+        </ul>
+        <div class="chat-input">
+            <textarea placeholder="Ketik pesan..." required></textarea>
+            <span id="send-btn" class="material-symbols-rounded"><i class="fas fa-paper-plane"></i></span>
+        </div>
+    </div>
+
+    <script src="chatbot.js?v=1"></script>
+    <script src="script.js?v=3"></script>
+</body>
+
+</html>
